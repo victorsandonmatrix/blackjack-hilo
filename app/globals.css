@@ -1,0 +1,40 @@
+@layer theme, base, components, utilities;
+@import 'tailwindcss';
+@import 'lenis/dist/lenis.css';
+/* Estilos de la mesa. Van en `components` para que las utilidades de Tailwind puedan ajustarlos. */
+@import '../src/index.css' layer(components);
+
+:root {
+  --sans: var(--font-inter), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --serif: var(--font-cinzel), Georgia, serif;
+  --num: var(--font-grotesk), system-ui, sans-serif;
+}
+
+/* La paleta del diseño, expuesta como tokens de Tailwind y con los nombres que espera shadcn/ui. */
+@theme inline {
+  --font-sans: var(--sans);
+  --font-serif: var(--serif);
+  --font-num: var(--num);
+
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-felt: var(--felt);
+  --color-felt-dark: var(--felt-dark);
+  --color-wood: var(--wood);
+  --color-gold: var(--gold);
+  --color-gold-hi: var(--gold-hi);
+  --color-plus: #9cc9ff;
+  --color-minus: #f7cf94;
+  --color-soft: #c9d4cf;
+
+  --color-popover: var(--panel);
+  --color-popover-foreground: #c9d4cf;
+  --color-primary: var(--gold-chip);
+  --color-primary-foreground: #1e1a14;
+  --color-secondary: var(--panel);
+  --color-secondary-foreground: var(--text);
+  --color-muted: var(--panel);
+  --color-muted-foreground: var(--gray);
+  --color-border: var(--line);
+  --color-ring: var(--gold-hi);
+}

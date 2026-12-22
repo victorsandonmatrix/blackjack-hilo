@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Cómo funciona el Hi-Lo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C1311}
+a{color:#9CC9FF}a:hover{color:#C7E0FF}
+</style>
+</helmet>
+<div style="min-height: 1500px; background: #0C1311; color: #E8EDEA; font-family: Inter, system-ui, sans-serif">
+<div style="max-width: 920px; margin: 0 auto; padding: 56px 24px 72px; display: flex; flex-direction: column; gap: 48px">
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<a href="Main.dc.html" style="font-size: 14px; font-weight: 500">← Volver a la mesa</a>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 48px; font-weight: 700; line-height: 1.1">Cómo funciona el conteo Hi-Lo</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #C9D4CF; max-width: 680px">No necesitas memorizar cartas. Solo sumas y restas 1 mientras salen, y eso te dice si lo que queda en el zapato te favorece a ti o al crupier.</p>
+</div>
+
+<section style="display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px">1 · Cada carta tiene un valor</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
+<div style="background: #1B2A3A; border: 1px solid #36557A; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px; color: #9CC9FF">+1</span>
+<strong style="font-size: 18px">2, 3, 4, 5, 6</strong>
+<span style="font-size: 14px; color: #C9D4CF">Cartas bajas. Cuando salen, el zapato mejora para ti.</span>
+</div>
+<div style="background: #151E1B; border: 1px solid #22302B; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px">0</span>
+<strong style="font-size: 18px">7, 8, 9</strong>
+<span style="font-size: 14px; color: #C9D4CF">Neutras. No cambian la cuenta.</span>
+</div>
+<div style="background: #2A2117; border: 1px solid #6B4B22; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px; color: #F7CF94">−1</span>
+<strong style="font-size: 18px">10, J, Q, K, A</strong>
+<span style="font-size: 14px; color: #C9D4CF">Cartas altas. Cuando salen, el zapato empeora para ti.</span>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px">2 · Cuenta corrida y cuenta real</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px">
+<div style="background: #151E1B; border: 1px solid #22302B; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+<strong style="font-size: 17px">Cuenta corrida</strong>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #C9D4CF">La suma de todas las cartas vistas boca arriba desde el último barajado. La carta oculta del crupier cuenta cuando se da vuelta. Vuelve a 0 al barajar.</p>
+<div style="display: flex; gap: 6px; flex-wrap: wrap; font-size: 14px">
+<span style="padding: 5px 10px; border-radius: 8px; background: #1B2A3A; color: #C7E0FF">5 +1</span>
+<span style="padding: 5px 10px; border-radius: 8px; background: #2A2117; color: #F7CF94">K −1</span>
+<span style="padding: 5px 10px; border-radius: 8px; background: #1B2A3A; color: #C7E0FF">3 +1</span>
+<span style="padding: 5px 10px; border-radius: 8px; background: #1B2A3A; color: #C7E0FF">6 +1</span>
+<span style="padding: 5px 10px; border-radius: 8px; background: #0C1311; font-weight: 700">= +2</span>
+</div>
+</div>
+<div style="background: #151E1B; border: 1px solid #22302B; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+<strong style="font-size: 17px">Cuenta real</strong>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #C9D4CF">Un +6 pesa más si quedan pocas cartas. Por eso divides entre los mazos que faltan, mirando la bandeja de descartes y redondeando al medio mazo.</p>
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700">+6 ÷ 2.0 mazos = <span style="color: #9CC9FF">+3</span></div>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px">3 · Por qué las cartas altas te favorecen</h2>
+<ul style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 1.6; color: #C9D4CF">
+<li><strong style="color: #E8EDEA">Más blackjacks.</strong> Salen igual para ti y para el crupier, pero el tuyo paga 3:2 y el suyo solo te cuesta tu apuesta.</li>
+<li><strong style="color: #E8EDEA">El crupier se pasa más.</strong> Está obligado a pedir con 12–16; tú puedes plantarte.</li>
+<li><strong style="color: #E8EDEA">Doblar rinde más.</strong> Con 10 u 11, la probabilidad de recibir una carta alta sube.</li>
+<li><strong style="color: #E8EDEA">El seguro deja de ser mala idea.</strong> Con cuenta real +3 o más, hay suficientes dieces para que valga la pena.</li>
+</ul>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px">4 · Cuánto apostar</h2>
+<div style="overflow-x: auto; border: 1px solid #22302B; border-radius: 16px">
+<table style="width: 100%; border-collapse: collapse; font-size: 15px; min-width: 480px">
+<thead><tr style="background: #151E1B; text-align: left"><th style="padding: 12px 16px; font-weight: 600; color: #B4C2BB">Cuenta real</th><th style="padding: 12px 16px; font-weight: 600; color: #B4C2BB">Unidades</th><th style="padding: 12px 16px; font-weight: 600; color: #B4C2BB">Fichas (unidad = 10)</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #22302B"><td style="padding: 12px 16px">+1 o menos</td><td style="padding: 12px 16px">1</td><td style="padding: 12px 16px">10</td></tr>
+<tr style="border-top: 1px solid #22302B"><td style="padding: 12px 16px">+2</td><td style="padding: 12px 16px">2</td><td style="padding: 12px 16px">20</td></tr>
+<tr style="border-top: 1px solid #22302B"><td style="padding: 12px 16px">+3</td><td style="padding: 12px 16px">4</td><td style="padding: 12px 16px">40</td></tr>
+<tr style="border-top: 1px solid #22302B"><td style="padding: 12px 16px">+4 o más</td><td style="padding: 12px 16px">8</td><td style="padding: 12px 16px">80</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section aria-label="Aviso" style="background: #2A2117; border: 1px solid #6B4B22; border-radius: 18px; padding: 24px; display: flex; gap: 16px; align-items: flex-start">
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F7CF94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto; margin-top: 2px"><path d="M12 9v4"></path><path d="M12 17h.01"></path><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<strong style="font-size: 18px; color: #F7CF94">La ventaja real es pequeña y la varianza, alta</strong>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #E8DCC8">Incluso contando bien, la ventaja sobre la casa es de pocas décimas de punto porcentual, y solo en algunos momentos del zapato. Puedes perder durante cientos de manos seguidas. Esta app es para aprender: se juega con fichas ficticias, sin dinero real, sin pagos y sin cuentas.</p>
+</div>
+</section>
+
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 14px; background: #E9C46A; color: #0C1311; font-weight: 700; font-size: 16px; text-decoration: none">Empezar en modo Aprendizaje</a>
+<a href="Practica.dc.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 14px; border: 1px solid #2E3E38; color: #E8EDEA; font-weight: 600; font-size: 16px; text-decoration: none">Ir a Práctica</a>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1500}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

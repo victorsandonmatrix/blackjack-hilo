@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Mesa · Modo Aprendizaje</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Cinzel:wght@500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0F0D}
+a{color:#D9C08A}a:hover{color:#F1DDB0}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #F1DDB0;outline-offset:3px}
+</style>
+</helmet>
+<div style="min-height: 900px; background: #0A0F0D; color: #E8EDEA; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 12px 28px">
+<span style="font-family: Cinzel, serif; font-weight: 700; font-size: 17px; letter-spacing: 0.12em; color: #D9C08A">HI-LO</span>
+<div role="group" aria-label="Modo" style="display: flex; gap: 2px; font-size: 13px">
+<button aria-pressed="true" style="border: 0; border-radius: 999px; padding: 6px 12px; min-height: 32px; background: #1A2420; color: #E8EDEA; font-weight: 600">Aprendizaje</button>
+<button aria-pressed="false" style="border: 0; border-radius: 999px; padding: 6px 12px; min-height: 32px; background: transparent; color: #8F9C96; font-weight: 600">Práctica</button>
+</div>
+<div style="flex: 1 1 0"></div>
+<a href="ComoFunciona.dc.html" style="font-size: 13px">Cómo funciona</a>
+<button aria-label="Reglas de la mesa" title="6 mazos · S17 · BJ 3:2 · doblar tras dividir · dividir hasta 3 · seguro · sin rendición · 10–500" style="width: 36px; height: 36px; border-radius: 50%; border: 1px solid #2C3A34; background: transparent; color: #B4C2BB; font-family: Cinzel, serif; font-weight: 700; font-size: 14px">i</button>
+<button onClick="{{ toggleBook }}" aria-expanded="{{ book }}" style="min-height: 36px; border-radius: 999px; border: 1px solid #3A3022; background: #17130D; color: #D9C08A; padding: 6px 14px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px">
+<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"></path><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"></path></svg>
+Libreta
+</button>
+</header>
+
+<div style="position: relative; flex: 1 1 auto; padding: 0 28px 20px; display: flex; flex-direction: column; gap: 18px">
+
+<div style="background: #2B1A10; border-radius: 0 0 50% 50% / 0 0 30% 30%; padding: 0 22px 22px; box-shadow: inset 0 -3px 0 #5A3923, inset 3px 0 0 #3E2716, inset -3px 0 0 #3E2716, 0 30px 70px rgba(0,0,0,0.65)">
+<div style="position: relative; background: #0E5638; border-radius: 0 0 50% 50% / 0 0 30% 30%; min-height: 640px; box-shadow: inset 0 0 140px rgba(0,0,0,0.5); display: flex; flex-direction: column; align-items: center; padding: 0 40px 70px; overflow: hidden">
+
+<div aria-hidden="true" style="position: absolute; left: 44px; top: 22px; display: flex; flex-direction: column; align-items: center; gap: 6px">
+<div style="width: 62px; height: 52px; border-radius: 6px; background: #0A3A26; border: 2px solid #155F42; display: flex; flex-direction: column-reverse; padding: 4px; box-sizing: border-box">
+<div style="height: 50%; border-radius: 3px; background: #F4F1EA; box-shadow: inset 0 -2px 0 #D5D0C4, inset 0 -5px 0 #F4F1EA, inset 0 -6px 0 #D5D0C4"></div>
+</div>
+</div>
+
+<div aria-hidden="true" style="margin-top: 0; width: 440px; max-width: 70%; height: 38px; border-radius: 0 0 12px 12px; background: #0A3A26; box-shadow: inset 0 -2px 0 #155F42; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; padding: 6px 10px; box-sizing: border-box">
+<div style="border-radius: 4px; background: #6B4A9E"></div><div style="border-radius: 4px; background: #1A1A1A"></div><div style="border-radius: 4px; background: #1A1A1A"></div><div style="border-radius: 4px; background: #2E7D5B"></div><div style="border-radius: 4px; background: #2E7D5B"></div><div style="border-radius: 4px; background: #2F5FA8"></div><div style="border-radius: 4px; background: #2F5FA8"></div><div style="border-radius: 4px; background: #B83A2E"></div>
+</div>
+
+<div title="Zapato · quedan 3 mazos · la carta naranja es el corte" style="position: absolute; right: 44px; top: 22px; display: flex; flex-direction: column; align-items: flex-end; gap: 4px">
+<div aria-hidden="true" style="width: 110px; height: 66px; border-radius: 8px 8px 8px 22px; background: #141414; box-shadow: inset 0 0 0 2px #2A2A2A, 0 8px 18px rgba(0,0,0,0.45); position: relative">
+<div style="position: absolute; left: 10px; top: 14px; width: 60px; height: 38px; border-radius: 4px; background: repeating-linear-gradient(90deg, #F4F1EA 0 2px, #CFCAC0 2px 3px)"></div>
+<div style="position: absolute; left: 40px; top: 12px; width: 3px; height: 42px; border-radius: 1px; background: #F2A14B"></div>
+</div>
+</div>
+
+<div style="margin-top: 36px; display: flex; flex-direction: column; align-items: center; gap: 10px">
+<div style="display: flex; gap: 10px">
+<div style="width: 88px; height: 126px; border-radius: 9px; background: #FBFAF7; color: #1A1A1A; box-shadow: 0 8px 16px rgba(0,0,0,0.4); padding: 8px 9px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 21px; line-height: 1">10<br>♣</span>
+<span style="align-self: center; font-size: 38px; line-height: 1; margin-bottom: 18px">♣</span>
+</div>
+<div aria-label="Carta oculta" style="width: 88px; height: 126px; border-radius: 9px; border: 5px solid #FBFAF7; box-sizing: border-box; box-shadow: 0 8px 16px rgba(0,0,0,0.4); background: repeating-linear-gradient(45deg, #7A1E22 0 5px, #932A2E 5px 10px)"></div>
+</div>
+</div>
+
+<svg role="img" aria-label="Blackjack paga 3 a 2. El crupier se planta con 17 suave. Seguro paga 2 a 1." viewBox="0 0 900 190" style="width: 100%; max-width: 860px; margin-top: 6px">
+<path id="arcA" d="M 120 40 Q 450 200 780 40" fill="none"></path>
+<path id="arcB" d="M 150 82 Q 450 236 750 82" fill="none"></path>
+<path id="arcC" d="M 210 128 Q 450 262 690 128" fill="none" stroke="#C9A24E" stroke-opacity="0.45" stroke-width="1.5"></path>
+<path id="arcD" d="M 210 156 Q 450 290 690 156" fill="none" stroke="#C9A24E" stroke-opacity="0.45" stroke-width="1.5"></path>
+<text fill="#D9B45A" font-family="Cinzel, serif" font-weight="700" font-size="34" letter-spacing="6"><textPath href="#arcA" startOffset="50%" text-anchor="middle">BLACKJACK PAGA 3 A 2</textPath></text>
+<text fill="#CFE3D8" fill-opacity="0.75" font-family="Cinzel, serif" font-weight="600" font-size="15" letter-spacing="3"><textPath href="#arcB" startOffset="50%" text-anchor="middle">EL CRUPIER SE PLANTA CON 17 SUAVE</textPath></text>
+<path id="arcE" d="M 210 142 Q 450 276 690 142" fill="none"></path>
+<text fill="#D9B45A" fill-opacity="0.8" font-family="Cinzel, serif" font-weight="600" font-size="13" letter-spacing="4"><textPath href="#arcE" startOffset="50%" text-anchor="middle">SEGURO PAGA 2 A 1</textPath></text>
+</svg>
+
+<div style="margin-top: 10px; display: flex; flex-direction: column; align-items: center; gap: 0; position: relative">
+<div style="display: flex; position: relative; height: 138px">
+<div style="width: 88px; height: 126px; border-radius: 9px; background: #FBFAF7; color: #1A1A1A; box-shadow: 0 8px 16px rgba(0,0,0,0.4); padding: 8px 9px; box-sizing: border-box; transform: rotate(-4deg); display: flex; flex-direction: column; justify-content: space-between">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 21px; line-height: 1">10<br>♠</span>
+<span style="align-self: center; font-size: 38px; line-height: 1; margin-bottom: 18px">♠</span>
+</div>
+<div style="position: relative; margin-left: -46px; margin-top: 6px; width: 88px; height: 126px; border-radius: 9px; background: #FBFAF7; color: #B3261E; box-shadow: 0 8px 16px rgba(0,0,0,0.4); padding: 8px 9px; box-sizing: border-box; transform: rotate(4deg); display: flex; flex-direction: column; justify-content: space-between">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 21px; line-height: 1">6<br>♦</span>
+<span style="align-self: center; font-size: 38px; line-height: 1; margin-bottom: 18px">♦</span>
+</div>
+<span aria-label="Esta carta suma 1" style="position: absolute; right: -30px; top: -6px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px; color: #FFFFFF; opacity: 0.7">+1</span>
+<span style="position: absolute; left: -54px; top: 48px; background: rgba(0,0,0,0.45); color: #F4F1EA; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px; border-radius: 999px; padding: 4px 11px">16</span>
+</div>
+
+<div style="display: flex; align-items: center; gap: 22px; margin-top: 4px">
+<div title="Cuenta corrida +9 · cuenta real +3" aria-label="Cuenta corrida más 9, real más 3" style="width: 50px; height: 50px; border-radius: 50%; background: rgba(0,0,0,0.22); border: 1px solid rgba(244,241,234,0.22); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px; color: #E3EEE8">+3</span>
+<span style="font-size: 10px; color: #B9D2C5">+9</span>
+</div>
+<div aria-label="Apuesta 40" style="width: 118px; height: 118px; border-radius: 50%; border: 2px solid rgba(217,180,90,0.6); box-shadow: inset 0 0 0 6px rgba(217,180,90,0.12); display: flex; align-items: center; justify-content: center">
+<div style="display: flex; flex-direction: column-reverse; align-items: center">
+<div style="width: 50px; height: 12px; border-radius: 50%; background: #2E7D5B; border-bottom: 3px dashed #F4F1EA; box-sizing: border-box"></div>
+<div style="width: 50px; height: 12px; border-radius: 50%; background: #2F5FA8; border-bottom: 3px dashed #F4F1EA; box-sizing: border-box; margin-bottom: -4px"></div>
+<div style="width: 50px; height: 50px; border-radius: 50%; background: #2F5FA8; border: 4px dashed #F4F1EA; box-sizing: border-box; margin-bottom: -6px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; color: #FFFFFF; box-shadow: 0 4px 8px rgba(0,0,0,0.35)">40</div>
+</div>
+</div>
+<div style="width: 50px"></div>
+</div>
+</div>
+
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px">
+<div style="display: flex; align-items: flex-end; gap: 10px">
+<div aria-hidden="true" style="display: flex; gap: 4px; align-items: flex-end">
+<div style="width: 26px; height: 34px; border-radius: 4px; background: repeating-linear-gradient(0deg, #6B4A9E 0 5px, #4E3474 5px 6px)"></div>
+<div style="width: 26px; height: 22px; border-radius: 4px; background: repeating-linear-gradient(0deg, #1A1A1A 0 5px, #3A3A3A 5px 6px)"></div>
+<div style="width: 26px; height: 28px; border-radius: 4px; background: repeating-linear-gradient(0deg, #2E7D5B 0 5px, #1F5A40 5px 6px)"></div>
+<div style="width: 26px; height: 16px; border-radius: 4px; background: repeating-linear-gradient(0deg, #2F5FA8 0 5px, #234780 5px 6px)"></div>
+</div>
+<div style="display: flex; flex-direction: column; line-height: 1.1">
+<span style="font-size: 11px; color: #8F9C96; letter-spacing: 0.08em">FICHAS</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px">1,120</span>
+</div>
+</div>
+
+<div role="toolbar" aria-label="Acciones" style="display: flex; gap: 14px; flex-wrap: wrap; justify-content: center">
+<button style="width: 96px; min-height: 76px; border-radius: 18px; border: 1px solid #2C3A34; background: #141C19; color: #E8EDEA; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 15px; font-weight: 600">Pedir<span style="font-size: 10.5px; color: #7F8E87">1</span></button>
+<button style="position: relative; width: 96px; min-height: 76px; border-radius: 18px; border: 1px solid #6E5A33; background: #1A1710; color: #F4F1EA; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 15px; font-weight: 600; box-shadow: 0 0 0 4px rgba(217,180,90,0.14), 0 0 22px rgba(217,180,90,0.22)">Plantarse<span style="font-size: 10.5px; color: #A8996F">2</span><span title="La cuenta cambió esta jugada" aria-label="La cuenta cambió esta jugada" style="position: absolute; top: 8px; right: 8px; width: 7px; height: 7px; border-radius: 50%; background: #F2A14B"></span></button>
+<button style="width: 96px; min-height: 76px; border-radius: 18px; border: 1px solid #2C3A34; background: #141C19; color: #E8EDEA; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 15px; font-weight: 600">Doblar<span style="font-size: 10.5px; color: #7F8E87">3</span></button>
+<button disabled style="width: 96px; min-height: 76px; border-radius: 18px; border: 1px solid #1E2824; background: transparent; color: #5F6D67; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 15px; font-weight: 600">Dividir<span style="font-size: 10.5px">4</span></button>
+</div>
+
+<div style="min-width: 220px; max-width: 300px; display: flex; justify-content: flex-end">
+<sc-if value="{{ hint }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #C9BC97; font-style: italic">Con tantas cartas altas por salir, 16 contra 10 se planta. <button onClick="{{ toggleHint }}" style="border: 0; background: transparent; color: #8F9C96; font-size: 12px; padding: 0; font-style: normal; text-decoration: underline">ocultar</button></p>
+</sc-if>
+<sc-if value="{{ noHint }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ toggleHint }}" style="min-height: 40px; border-radius: 999px; border: 1px solid #2C3A34; background: transparent; color: #A9B6B0; padding: 6px 14px; font-size: 13px; display: flex; align-items: center; gap: 8px">
+<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"></path></svg>
+¿Por qué? <span style="color: #5F6D67">P</span>
+</button>
+</sc-if>
+</div>
+</div>
+
+<sc-if value="{{ book }}" hint-placeholder-val="{{ false }}">
+<aside aria-label="Libreta: conteo y sugerencias" style="position: absolute; top: 0; right: 28px; width: 360px; max-width: calc(100% - 56px); background: #17130D; border: 1px solid #3A3022; border-radius: 18px; padding: 20px; box-sizing: border-box; box-shadow: 0 24px 60px rgba(0,0,0,0.6); display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<h2 style="margin: 0; font-family: Cinzel, serif; font-size: 17px; color: #D9C08A; letter-spacing: 0.06em">Libreta</h2>
+<button onClick="{{ toggleBook }}" aria-label="Cerrar libreta" style="width: 40px; height: 40px; border-radius: 10px; border: 0; background: transparent; color: #C9BC97; font-size: 20px">×</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; text-align: center">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #A8996F">Corrida</span><strong style="font-family: 'Space Grotesk', sans-serif; font-size: 24px">+9</strong></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #A8996F">Real</span><strong style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; color: #F1DDB0">+3</strong></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #A8996F">Mazos</span><strong style="font-family: 'Space Grotesk', sans-serif; font-size: 24px">3.0</strong></div>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #C9BC97">Jugada: <strong style="color: #F4F1EA">plantarse</strong> (la básica dice pedir; con real ≥ 0 se planta). Apuesta: <strong style="color: #F4F1EA">4 unidades</strong> con real +3.</p>
+<div style="border-top: 1px solid #3A3022; padding-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; font-size: 12.5px; color: #A8996F">
+<span>Manos <strong style="color: #F4F1EA">23</strong></span>
+<span>Jugadas OK <strong style="color: #F4F1EA">87%</strong></span>
+<span>Apuestas OK <strong style="color: #F4F1EA">91%</strong></span>
+<span>Banca <strong style="color: #F4F1EA">+120</strong></span>
+</div>
+</aside>
+</sc-if>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { book: false, hint: false }; }
+renderVals() {
+return {
+book: this.state.book,
+hint: this.state.hint,
+noHint: !this.state.hint,
+toggleBook: () => this.setState({ book: !this.state.book }),
+toggleHint: () => this.setState({ hint: !this.state.hint })
+};
+}
+}
+</script>
+</body>
+</html>
